@@ -1080,8 +1080,17 @@ JSON分列端到端传输、同PN的MAC尝试、预约、DATA接收和MAC反馈�
 
 - [给定模型、容量与期限选择TP和实例](results/parallel-choice-book.md)
 - [专家分离的dispatch、计算与combine偏斜](results/ep-skew-book.md)
+- [Xing 4 练习：批量、1F1B 气泡、HSDP 分组与主机延迟](results/xing4-training-book.md)：`python3 calculations/xing4_training.py`，由表 7 的 DP 与 micro-batch 大小推算 GAS，计算 1F1B 气泡的两种口径、HSDP 在给定张量上的常驻状态与环形发送量，比较深宽两种拓扑的路由专家参数量与激活矩阵工作，统计跨层索引构建次数，并给出主机延迟随 rank 数放大的关系。所有量都由场景文件的给定输入算出。
 - [1024卡训练：超节点、出口、并行候选与恢复](results/supernode-scaling-book.md)
 - [256卡 decode：超节点大小、ROM 权重与 SRAM 容量门](results/supernode-inference-book.md)：`python3 calculations/supernode_inference.py`，V4.1 Flash 在 8/64/128/256 卡超节点上的每卡吞吐、跨服务器 EP 对照，OpenTallas c7093ba 的 ROM 晶圆分析点，以及 Engram 表放主机内存、HBM 或 ROM 的容量与查表延迟。
+
+## V4.1 生产推理系统练习（DeepInfer）
+
+两个练习对应 DeepInfer（`deepseek-ai/DeepInfer`，commit `a679bb8`）公开的部署 Q&A 与实现口径，用于第 8 章的推测解码与 KV 重算小节。所有量由场景文件的显式输入算出，公开表格的测量列只作对照，不从吞吐倒推步时间，也不当作质量证据。
+
+- [DSpark 变长投机验证](results/dspark-verification-book.md)：`python3 calculations/dspark_verification.py`，把各位置的接受率逐个相乘得期望接受长度，按把握决定验证几个（草稿末尾把握太小的不值得验证），并复算公开表格的接受比与吞吐变化、找出变长验证由降转升的并发转折点。
+- [SWA bounded replay 边界](results/swa-replay-bounds-book.md)：`python3 calculations/swa_replay_bounds.py`，保留后缀的下限（窗口 + 最大回退 = 134，实配 140）、每条请求的状态占用（20 层 × 134 token × 528 B = 1,415,040 B）、可复用前缀的判定（上限 L−134，SWA 不在就回退一块），以及重算量不随上下文增长的结论。
+
 
 ## 概念覆盖补齐（2026-09-11）：交换网络、核内执行、能耗、训练稳定性与广域丢包
 
